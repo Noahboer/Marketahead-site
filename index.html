@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketahead — Paid Advertising & Strategie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2e9e45;
+  --green-d:#1f7a32;
+  --green-l:#4dbe66;
+  --green-bg:#f0faf2;
+  --green-bg2:#e2f5e7;
+  --white:#ffffff;
+  --ink:#141f16;
+  --ink2:#2d3d2f;
+  --muted:#6b8f72;
+  --border:#c8e8ce;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.ncta{background:var(--green);color:#fff;padding:8px 20px;border-radius:100px;font-weight:500;font-size:.85rem;text-decoration:none;transition:background .2s}
+.ncta:hover{background:var(--green-l)}
+.nl{display:flex;align-items:center;gap:26px;list-style:none}
+.nl a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
+.nl a:hover{color:var(--ink)}
+
+/* LOGO */
+.logo-wrap{text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo-word{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink)}
+.logo-word span{color:var(--green)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 5vw 80px;position:relative;overflow:hidden;background:linear-gradient(150deg,#f4fbf6 0%,#ffffff 60%)}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.blob1{top:-140px;right:-100px;width:560px;height:560px;background:radial-gradient(circle,rgba(78,190,102,.12) 0%,transparent 70%)}
+.blob2{bottom:-80px;left:-60px;width:360px;height:360px;background:radial-gradient(circle,rgba(46,158,69,.07) 0%,transparent 70%)}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5vw,4.8rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;max-width:760px;color:var(--ink)}
+h1 .ac{color:var(--green)}
+.h-sub{margin-top:22px;max-width:480px;color:var(--muted);font-size:1rem;font-weight:300;line-height:1.8}
+.h-actions{margin-top:38px;display:flex;gap:12px;align-items:center}
+.btn{background:var(--green);color:#fff;padding:13px 30px;border-radius:100px;font-weight:500;font-size:.9rem;text-decoration:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s,transform .15s;display:inline-block}
+.btn:hover{background:var(--green-l);transform:translateY(-1px)}
+.btn-o{color:var(--muted);font-size:.86rem;text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .2s;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-o:hover{color:var(--ink)}
+.h-platforms{margin-top:52px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.h-plat-lbl{font-size:.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:500;margin-right:2px}
+
+/* SECTIONS */
+section{padding:100px 5vw}
+.s-badge{display:inline-block;background:var(--green-bg2);border:1px solid var(--border);border-radius:100px;padding:4px 13px;font-size:.71rem;color:var(--green-d);letter-spacing:.07em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,2.8vw,2.5rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.s-sub{color:var(--muted);font-size:.97rem;font-weight:300;max-width:460px;margin-top:12px;line-height:1.78}
+
+/* OVER */
+#over{background:var(--green-bg);border-top:1px solid var(--border)}
+.over-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ov-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:40px 36px;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(46,158,69,.07)}
+.ov-m{position:absolute;bottom:-20px;right:4px;font-family:'Syne',sans-serif;font-size:9rem;font-weight:700;color:rgba(46,158,69,.05);line-height:1;pointer-events:none;user-select:none;letter-spacing:-.05em}
+.ov-tag{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg2);border:1px solid var(--border);border-radius:8px;padding:7px 12px;margin-bottom:16px}
+.ov-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.ov-tag-txt{font-size:.8rem;color:var(--green-d);font-weight:500}
+.ov-line{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:600;line-height:1.5;color:var(--ink)}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.ov-stat{background:var(--green-bg);border:1px solid var(--border);border-radius:10px;padding:14px}
+.ov-sn{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--green);line-height:1}
+.ov-sl{font-size:.74rem;color:var(--muted);margin-top:3px}
+.ov-text p{color:var(--muted);font-weight:300;font-size:.97rem;margin-top:16px;line-height:1.82}
+
+/* DIENSTEN */
+#diensten{background:#fff;border-top:1px solid var(--border)}
+.d-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px}
+.d-note{max-width:280px;color:var(--muted);font-size:.86rem;font-weight:300;line-height:1.7}
+.d-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dc{background:var(--green-bg);border:1px solid var(--border);border-radius:14px;padding:28px 22px 48px;position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s,background .2s}
+.dc:hover{background:#fff;box-shadow:0 6px 28px rgba(46,158,69,.11);transform:translateY(-2px)}
+.dc-num{font-size:.65rem;font-weight:700;letter-spacing:.12em;color:var(--border);margin-bottom:16px;transition:color .2s}
+.dc:hover .dc-num{color:var(--green)}
+.dc-ico{width:38px;height:38px;background:#fff;border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:12px}
+.dc-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;line-height:1.3;color:var(--ink)}
+.dc-desc{color:var(--muted);font-size:.81rem;line-height:1.65;font-weight:300}
+.dc-arr{position:absolute;bottom:16px;right:16px;width:26px;height:26px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--border);font-size:.8rem;transition:all .2s}
+.dc:hover .dc-arr{border-color:var(--green);color:var(--green)}
+.core-lbl{position:absolute;top:12px;right:12px;background:var(--green);color:#fff;border-radius:100px;padding:2px 8px;font-size:.6rem;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+
+/* WERKWIJZE */
+#werkwijze{background:var(--green-bg);border-top:1px solid var(--border)}
+.w-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.ws{background:#fff;border:1px solid var(--border);border-radius:14px;padding:32px 24px}
+.ws-num{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:700;color:#a8e8b5;letter-spacing:-.04em;line-height:1;margin-bottom:14px}
+.ws-title{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.ws-desc{font-size:.81rem;color:var(--muted);font-weight:300;line-height:1.7}
+
+/* TESTIMONIALS */
+#testimonials{background:#fff;border-top:1px solid var(--border)}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tc{background:var(--green-bg);border:1px solid var(--border);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.tc.feat{background:var(--green);border-color:var(--green)}
+.t-stars{color:var(--green);font-size:.82rem;letter-spacing:1.5px}
+.tc.feat .t-stars{color:rgba(255,255,255,.7)}
+.t-txt{font-size:.9rem;color:var(--ink2);font-weight:300;line-height:1.75;flex:1;font-style:italic}
+.tc.feat .t-txt{color:#fff}
+.t-auth{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--border);margin-top:auto}
+.tc.feat .t-auth{border-top-color:rgba(255,255,255,.2)}
+.t-av{width:34px;height:34px;border-radius:50%;background:var(--green-bg2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.74rem;color:var(--green-d);flex-shrink:0;border:1px solid var(--border)}
+.tc.feat .t-av{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff}
+.t-name{font-weight:500;font-size:.84rem}
+.t-role{font-size:.73rem;color:var(--muted)}
+.tc.feat .t-name,.tc.feat .t-role{color:#fff}
+.tc.feat .t-role{opacity:.72}
+
+/* CONTACT */
+#contact{background:var(--green-bg);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.c-form{background:#fff;border:1px solid var(--border);border-radius:18px;padding:32px;box-shadow:0 4px 24px rgba(46,158,69,.07)}
+.cf-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:20px;color:var(--ink);letter-spacing:-.01em}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:500}
+.fg input,.fg select,.fg textarea{background:var(--green-bg);border:1px solid var(--border);border-radius:8px;padding:10px 13px;color:var(--ink);font-family:'Inter',sans-serif;font-size:.87rem;transition:border-color .2s,background .2s;outline:none;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);background:#fff}
+.fg select option{background:#fff}
+.fg textarea{resize:vertical;min-height:90px}
+.f-btn{width:100%;background:var(--green);color:#fff;padding:12px;border-radius:100px;font-weight:500;font-size:.9rem;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s,transform .15s;margin-top:4px}
+.f-btn:hover{background:var(--green-l);transform:translateY(-1px)}
+.f-note{font-size:.7rem;color:var(--muted);text-align:center;margin-top:9px}
+.c-info{padding-top:8px}
+.c-info p{color:var(--muted);font-size:.95rem;font-weight:300;line-height:1.8;margin-top:14px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:32px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#fff}
+.fl{display:flex;gap:20px;list-style:none}
+.fl a{font-size:.76rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.fl a:hover{color:var(--ink)}
+.f-copy{font-size:.76rem;color:var(--muted)}
+
+.plat-grid{display:flex;gap:20px;flex-wrap:wrap;margin-top:4px}
+.plat-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--green-bg);border:1px solid var(--border);border-radius:12px;padding:12px 16px;min-width:72px;transition:box-shadow .2s,transform .2s}
+.plat-item:hover{box-shadow:0 4px 16px rgba(46,158,69,.1);transform:translateY(-2px)}
+.plat-item svg{width:24px;height:24px}
+.plat-item span{font-size:.72rem;color:var(--muted);font-weight:500;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="logo-wrap">
+    <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="sp" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+          <rect width="2.2" height="5" fill="#2e9e45" opacity="0.5"/>
+        </pattern>
+        <mask id="mm">
+          <polygon points="5,90 5,10 30,10 50,50 70,10 95,10 95,90 75,90 75,40 55,75 45,75 25,40 25,90" fill="white"/>
+        </mask>
+      </defs>
+      <polygon points="5,90 5,10 30,10 50,50 70,10 95,10 95,90 75,90 75,40 55,75 45,75 25,40 25,90" fill="#2e9e45"/>
+      <rect width="100" height="100" fill="url(#sp)" mask="url(#mm)"/>
+    </svg>
+    <span class="logo-word">MARKET<span>AHEAD</span></span>
+  </a>
+  <ul class="nl">
+    <li><a href="#over">Over ons</a></li>
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#werkwijze">Werkwijze</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="ncta">Neem contact op</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <h1>De online wereld biedt kansen.<br><span class="ac">Gezamenlijk benutten<br>wij die kansen!</span></h1>
+  <p class="h-sub">Wij helpen bedrijven groeien via slimme paid advertising, goede tracking en praktisch marketingadvies. Geen grote praatjes — gewoon resultaat.</p>
+  <div class="h-actions">
+    <a href="#contact" class="btn">Plan een kennismaking</a>
+    <a href="#diensten" class="btn-o">Wat doen we? →</a>
+  </div>
+  <div class="h-platforms">
+    <span class="h-plat-lbl">Actief op</span>
+    <div class="plat-grid">
+      <div class="plat-item">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        <span>Google Ads</span>
+      </div>
+      <div class="plat-item">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/></svg>
+        <span>Meta Ads</span>
+      </div>
+      <div class="plat-item">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0A66C2"/></svg>
+        <span>LinkedIn</span>
+      </div>
+      <div class="plat-item">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z" fill="#010101"/></svg>
+        <span>TikTok</span>
+      </div>
+      <div class="plat-item">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z" fill="#E60023"/></svg>
+        <span>Pinterest</span>
+      </div>
+      <div class="plat-item">
+        <svg viewBox="0 0 24 24"><path d="M4.703 10.485h14.594L24 6H0l4.703 4.485zm2.5 2.378L12 17.344l4.797-4.481H7.203zM0 18l4.703-4.485L0 9.03V18zm24 0V9.03l-4.703 4.485L24 18z" fill="#008373"/></svg>
+        <span>Bing Ads</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="over">
+  <div class="over-inner">
+    <div class="ov-card">
+      <div class="ov-m">M</div>
+      <div class="ov-tag"><span class="ov-dot"></span><span class="ov-tag-txt">Paid advertising specialisten</span></div>
+      <p class="ov-line">We combineren technische kennis met een pragmatische aanpak — op alle grote platformen.</p>
+      <div class="ov-grid">
+        <div class="ov-stat"><div class="ov-sn">Google</div><div class="ov-sl">Gecertificeerd</div></div>
+        <div class="ov-stat"><div class="ov-sn">Meta</div><div class="ov-sl">Partner kennis</div></div>
+        <div class="ov-stat"><div class="ov-sn">GDPR</div><div class="ov-sl">Compliant tracking</div></div>
+        <div class="ov-stat"><div class="ov-sn">Data</div><div class="ov-sl">First & attribution</div></div>
+      </div>
+    </div>
+    <div class="ov-text">
+      <div class="s-badge">Over ons</div>
+      <h2>Twee broers,<br>één focus.</h2>
+      <p>Marketahead zijn wij — twee broers die zich hebben gespecialiseerd in paid advertising en alles wat daarin komt kijken.</p>
+      <p>Voor ons begint een goede samenwerking met een goede relatie. Vertrouwen, eerlijkheid en korte lijnen — van daaruit bouwen we samen aan jouw online aanwezigheid.</p>
+      <p>Onze kracht zit in platformkennis, technische tracking en een scherp oog voor wat commercieel werkt. Maar bovenal: we werken voor mensen, niet voor contracten.</p>
+      <div style="margin-top:24px"><a href="#contact" class="btn">Maak kennis →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="diensten">
+  <div class="d-hdr">
+    <div><div class="s-badge">Diensten</div><h2>Wat we doen</h2></div>
+    <p class="d-note">Paid advertising is onze core — de rest zorgt ervoor dat het ook écht werkt.</p>
+  </div>
+  <div class="d-grid">
+    <div class="dc"><span class="core-lbl">Core</span><div class="dc-num">01</div><div class="dc-ico">🎯</div><h3 class="dc-title">Paid Advertising</h3><p class="dc-desc">Google, Meta, LinkedIn, TikTok, Pinterest, Bing & meer. We zetten op, beheren en optimaliseren je campagnes.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">02</div><div class="dc-ico">📊</div><h3 class="dc-title">Tracking & Measurement</h3><p class="dc-desc">GTM, conversietracking, server-side tracking, Consent Mode. Je wilt weten wat werkt — dat regelen we.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">03</div><div class="dc-ico">🔒</div><h3 class="dc-title">Privacy & Compliance</h3><p class="dc-desc">GDPR-proof tracking en cookie-implementatie. Geen gedoe achteraf, gewoon goed geregeld van tevoren.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">04</div><div class="dc-ico">📈</div><h3 class="dc-title">Data & Analyse</h3><p class="dc-desc">We kijken in GA4 en de platformen wat er écht gebeurt en vertalen dat naar bruikbare inzichten.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">05</div><div class="dc-ico">🧪</div><h3 class="dc-title">Testen & Optimaliseren</h3><p class="dc-desc">A/B-testen van advertenties en campagnes. We blijven verbeteren op basis van wat de data ons vertelt.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">06</div><div class="dc-ico">💡</div><h3 class="dc-title">Strategisch Advies</h3><p class="dc-desc">Soms wil je gewoon sparren. We denken mee over je groeistrategie en hoe marketing daarin past.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">07</div><div class="dc-ico">🔗</div><h3 class="dc-title">CRM & Attribution</h3><p class="dc-desc">Attributiemodellen, CRM-koppelingen en self-reported attribution — zodat je weet wat bijdraagt.</p><div class="dc-arr">↗</div></div>
+    <div class="dc"><div class="dc-num">08</div><div class="dc-ico">🔍</div><h3 class="dc-title">Research & SEO/CRO</h3><p class="dc-desc">Keyword- en concurrentieonderzoek, technische SEO, GEO en CRO. Aanvullend waar het meerwaarde heeft.</p><div class="dc-arr">↗</div></div>
+  </div>
+</section>
+
+<section id="werkwijze">
+  <div class="s-badge">Werkwijze</div>
+  <h2>Zo gaan we te werk</h2>
+  <p class="s-sub">We beginnen altijd met begrijpen wat er speelt — en gaan dan snel aan de slag.</p>
+  <div class="w-grid">
+    <div class="ws"><div class="ws-num">01</div><h3 class="ws-title">Intake & Audit</h3><p class="ws-desc">We kijken wat er al is: campagnes, tracking, data. Zo weten we waar kansen liggen en wat er beter kan.</p></div>
+    <div class="ws"><div class="ws-num">02</div><h3 class="ws-title">Plan & Setup</h3><p class="ws-desc">We maken een concreet plan en zorgen dat de technische basis goed staat: tracking, structuur, consent.</p></div>
+    <div class="ws"><div class="ws-num">03</div><h3 class="ws-title">Live & Meten</h3><p class="ws-desc">Campagnes gaan live. We volgen alles van dichtbij en sturen bij waar nodig.</p></div>
+    <div class="ws"><div class="ws-num">04</div><h3 class="ws-title">Optimaliseren</h3><p class="ws-desc">Op basis van data blijven we verbeteren. Wat werkt, schalen we op. Wat niet werkt, passen we aan.</p></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="s-badge">Reviews</div>
+  <h2>Wat klanten zeggen</h2>
+  <div class="t-grid">
+    <div class="tc feat">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-txt">"We hadden zelf campagnes draaien maar wisten niet goed wat werkte. Marketahead heeft de tracking opgezet en de structuur verbeterd. Nu zien we eindelijk wat er gebeurt en waar het geld naartoe gaat."</p>
+      <div class="t-auth"><div class="t-av">JV</div><div><div class="t-name">Jan V.</div><div class="t-role">Eigenaar webshop</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="t-stars">★★★★☆</div>
+      <p class="t-txt">"Fijn dat ze ook de GDPR-kant goed begrijpen. Dat is bij veel partijen een ondergeschoven kindje, maar hier werd het serieus genomen."</p>
+      <div class="t-auth"><div class="t-av">SM</div><div><div class="t-name">Sophie M.</div><div class="t-role">Marketing Manager</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-txt">"Prettige samenwerking. Ze leggen goed uit wat ze doen en waarom, en je merkt dat ze echt verstand van zaken hebben."</p>
+      <div class="t-auth"><div class="t-av">RT</div><div><div class="t-name">Remco T.</div><div class="t-role">Directeur B2B bedrijf</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="c-info">
+    <div class="s-badge">Contact</div>
+    <h2>Zullen we kennismaken?</h2>
+    <p>Heb je een vraag of wil je eens sparren? Stuur ons een berichtje!</p>
+  </div>
+  <div class="c-form">
+    <div class="cf-title">Stuur een berichtje</div>
+    <form onsubmit="submitForm(event)">
+      <div class="fg"><label>Naam</label><input type="text" placeholder="Je naam" required></div>
+      <div class="fg"><label>E-mail</label><input type="email" placeholder="je@bedrijf.nl" required></div>
+      <div class="fg"><label>Waar gaat het over?</label>
+        <select>
+          <option value="">Kies een onderwerp...</option>
+          <option>Paid Advertising</option>
+          <option>Tracking & Privacy</option>
+          <option>Strategie & Advies</option>
+          <option>Iets anders</option>
+        </select>
+      </div>
+      <div class="fg"><label>Bericht</label><textarea placeholder="Vertel kort wat er speelt..."></textarea></div>
+      <button type="submit" class="f-btn">Verstuur →</button>
+      <p class="f-note">Geen spam. Geen verplichtingen.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#hero" class="logo-wrap">
+    <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <pattern id="sp2" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+          <rect width="2.2" height="5" fill="#2e9e45" opacity="0.45"/>
+        </pattern>
+        <mask id="mm2">
+          <polygon points="5,90 5,10 30,10 50,50 70,10 95,10 95,90 75,90 75,40 55,75 45,75 25,40 25,90" fill="white"/>
+        </mask>
+      </defs>
+      <polygon points="5,90 5,10 30,10 50,50 70,10 95,10 95,90 75,90 75,40 55,75 45,75 25,40 25,90" fill="#2e9e45" opacity="0.65"/>
+      <rect width="100" height="100" fill="url(#sp2)" mask="url(#mm2)"/>
+    </svg>
+    <span class="logo-word" style="font-size:.88rem;color:var(--muted)">MARKET<span>AHEAD</span></span>
+  </a>
+  <ul class="fl">
+    <li><a href="#over">Over ons</a></li>
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="f-copy">© 2025 Marketahead</p>
+</footer>
+
+<script>
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nl a[href^="#"]');
+secs.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)links.forEach(l=>{l.style.color=l.getAttribute('href')==='#'+e.target.id?'var(--ink)':''})});
+},{threshold:0.4}).observe(s));
+function submitForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.f-btn');
+  btn.textContent='✓ Verstuurd!';
+  btn.style.background='var(--green-d)';
+  btn.disabled=true;
+}
+</script>
+</body>
+</html>
